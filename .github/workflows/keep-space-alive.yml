@@ -1,0 +1,13 @@
+name: Keep HuggingFace Space Alive   # workflow 名稱
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"           # 每 30 分鐘執行一次
+  workflow_dispatch:                 # 允許手動觸發
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl HuggingFace Space
+        run: curl -s https://nicholas888-n8n-free-baoyin.hf.space > /dev/null
